@@ -1,0 +1,19 @@
+---
+import heroImage from '../assets/pokedex-hero.jpg'
+---
+
+<section class='relative h-96 flex items-center justify-center overflow-hidden bg-red-500'>
+  <div
+    class='absolute inset-0 bg-cover bg-center bg-no-repeat'
+    style={`background-image: url('${heroImage.src}');`}
+  >
+  </div>
+  <div class='absolute inset-0 bg-black/50'></div>
+  <div class='relative z-10 text-center space-y-4'>
+    <h1 class='text-5xl font-bold text-white'>Pokédex</h1>
+    <p class='text-xl text-white/90 max-w-2xl mx-auto px-4'>
+      Discover and explore the fascinating world of Pokémon. Search through the complete collection
+      and learn about their stats, types, and abilities.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import List from './Pokemon/List.vue'
+const promises = []
+for (let i = 1; i <= 151; i++) {
+  promises.push(fetch(`https://pokeapi.co/api/v2/pokemon/${i}`).then((res) => res.json()))
+}
+
+const pokemonData = await Promise.all(promises)
+
+const formattedPokemon: Pokemon[] = pokemonData.map((data) => ({
+  id: data.id,
+  name: data.name,
+  types: data.types.map((type: any) => type.type.name),
+  sprite: data.sprites.front_default || data.sprites.other['official-artwork'].front_default,
+  height: data.height,
+  weight: data.weight,
+  stats: {
+    hp: data.stats[0].base_stat,
+    attack: data.stats[1].base_stat,
+    defense: data.stats[2].base_stat,
+    speed: data.stats[5].base_stat,
+  },
+}))
+---
+
+<List
+  pokemons={formattedPokemon}
+  client:load
+/>
